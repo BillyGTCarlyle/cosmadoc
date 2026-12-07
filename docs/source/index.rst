@@ -104,6 +104,12 @@ Contents
    agents-safe
 
 .. toctree::
+   :maxdepth: 1
+   :caption: COSMA LLM
+
+   localai
+
+.. toctree::
    :maxdepth: 4
    :caption: HARDWARE LAB
 
