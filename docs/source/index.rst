@@ -145,6 +145,14 @@ Contents
    azimuth/index
 
 .. toctree::
+   :maxdepth: 1
+   :caption: FOR SYSADMINS
+
+   sysadmins
+   sysadmin-llm
+
+
+.. toctree::
    :maxdepth: 5
    :caption: GETTING HELP
 
