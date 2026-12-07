@@ -1,5 +1,7 @@
 # COSMA News
 
+7/12/26: jobeff command installed.
+
 5/11/26: Globus operational again after a few days pause.
 
 13/10/26: mad13 retired after a successful PoC of this immersion cooled server.
