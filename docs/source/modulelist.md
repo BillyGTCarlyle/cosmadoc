@@ -1,6 +1,6 @@
 # List of modules
 
-This list was generated in November 2026 and shows 299 modules on the login nodes.  It can go out of date, so run `module avail` for the current list, or `module avail NAME` to search.  See [modules](modules.md) for how to use them.
+This list was generated in December 2026 and shows 299 modules on the login nodes.  It can go out of date, so run `module avail` for the current list, or `module avail NAME` to search.  See [modules](modules.md) for how to use them.
 
 Where no default is shown, `module load NAME` loads the last version listed.  The Needs column shows modules that must be loaded after a compiler or MPI module: follow the link to see which ones.
 
