@@ -88,5 +88,18 @@ check if your model supports this
 Often model providers will recommend certain parameters to be set, use these as an initial
 guide, then tweak as you see fit.
 
+To test the server is working, send a prompt over http with curl, replacing HOST and PORT
+with your own:
+
+```
+curl --request POST \
+    --url http://HOST:PORT/completion \
+    --header "Content-Type: application/json" \
+    --data '{"prompt": "The COSMA supercomputer is","n_predict": 128}'
+```
+
+If you get a positive response, this step is finished.
+
+### Open-WebUI
 
 
