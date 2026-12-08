@@ -73,7 +73,7 @@ In this example I use GLM-4.7-Flash, replace the paths depending on where your b
 and where the model file is stored.
 
 ```sh
-bin/llama-server --model models/GLM-4.7-Flash-UD-Q4_K_XL.gguf --alias "GLM-4.7-Flash" --ctx-size 96000 --temp 1.0 --top-p 0.95 --min-p 0.01 --repeat-penalty 1.0 --port 8001 --host 0.0.0.0
+bin/llama-server --model models/GLM-4.7-Flash-UD-Q4_K_XL.gguf --alias "GLM-4.7-Flash" --ctx-size 96000 --temp 1.0 --top-p 0.95 --min-p 0.01 --repeat-penalty 1.0 --api-key API_KEY --port 8001 --host 0.0.0.0
 ```
 
 Some parameters to note:
@@ -84,6 +84,8 @@ check if your model supports this
 - top-p sets the probability threshold for sampling
 - min-p sets a lower bound for tokens (discards low-probability tokens)
 - repeat-penalty imposes a penalty for token repetition, 1.0 means no penalty
+- api-key sets an API key to use for authentication.  It is recommended you set a key,
+otherwise any user with a route to the inference node can send direct prompts.
 
 Often model providers will recommend certain parameters to be set, use these as an initial
 guide, then tweak as you see fit.
@@ -95,11 +97,49 @@ with your own:
 curl --request POST \
     --url http://HOST:PORT/completion \
     --header "Content-Type: application/json" \
+    --header "Authorization: Bearer API_KEY" \
     --data '{"prompt": "The COSMA supercomputer is","n_predict": 128}'
 ```
 
-If you get a positive response, this step is finished.
+If you get a successful response, this step is finished.
 
 ### Open-WebUI
+
+The official installation guide for Open-WebUI can be found [here](https://docs.openwebui.com/getting-started/quick-start/).
+It is generally more straightforward than building llama.cpp, and has multiple deployment
+options.  Choose the option best suited to how your cluster and team work - the COSMA
+deployment uses a python virtual environment so that dependencies are transparent and
+easy to manage.
+
+Storage for the Open-WebUI server can be set as an environment variable.  Specify where
+data should be stored using DATA\_DIR, for example:
+
+```
+DATA_DIR=./data open-webui serve
+```
+
+Once the server is running, set up an admin user account.
+
+Once logged in, open the settings menu from the bottom left user panel, then select
+AI -> Connections
+
+Then under OpenAI API, click the "+" button.
+
+![add-connection](images/owui-add-connection.png)
+
+Insert the details of the inference server you set up in the llama.cpp section, set the
+connection type to "Local".
+
+If the connection is successful, the model should become available in the AI -> Models 
+section of the settings page.
+
+![add-connection](images/owui-add-connection.png)
+
+This page allows you to customise model parameters and capabilities.  It also allows you
+to configure an access list.  This way, users can be added to different groups and granted
+access to specific models.  In the example image, the cosma-users group has access to 
+GLM-4.7-Flash.
+If the access control of a model is set to "Public", a user who is not part of any group can
+use this model.
 
 
