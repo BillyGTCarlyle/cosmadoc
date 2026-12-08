@@ -52,3 +52,41 @@ Open-WebUI points to the GPU nodes and detects available models (a single infere
 can serve multiple models).  Users can sign up on the home page, and once approved make use
 of the available models through the web interface or API.
 
+On COSMA, users must use an SSH tunnel to connect to the web interface.  Alternatively,
+Open-WebUI could be exposed to the internet, but additional security precautions should
+be taken in this case.
+
+## Setup
+
+### llama.cpp
+
+Instructions for compiling from source can be found [here](https://github.com/ggml-org/llama.cpp/blob/master/docs/build.md), 
+follow the instructions for your specific hardware setup (CPU, CUDA, ROCm, etc) on the node 
+you have selected for inference.
+
+Once compiled, a model must be selected.  You can download models from 
+[huggingface](huggingface.co) in the .gguf format.  Some models can be quantised, meaning 
+their weights are stored in a lower precision.  Lower quantisation models require less 
+memory, but can produce less accurate results due to rounding errors.
+
+In this example I use GLM-4.7-Flash, replace the paths depending on where your binary is stored
+and where the model file is stored.
+
+```sh
+bin/llama-server --model models/GLM-4.7-Flash-UD-Q4_K_XL.gguf --alias "GLM-4.7-Flash" --ctx-size 96000 --temp 1.0 --top-p 0.95 --min-p 0.01 --repeat-penalty 1.0 --port 8001 --host 0.0.0.0
+```
+
+Some parameters to note:
+- alias sets how users see the name of the model
+- ctx-size sets the context size, this is adjustable for some models but not others,
+check if your model supports this
+- temp sets the [temperature](https://www.ibm.com/think/topics/llm-temperature) of the model
+- top-p sets the probability threshold for sampling
+- min-p sets a lower bound for tokens (discards low-probability tokens)
+- repeat-penalty imposes a penalty for token repetition, 1.0 means no penalty
+
+Often model providers will recommend certain parameters to be set, use these as an initial
+guide, then tweak as you see fit.
+
+
+
