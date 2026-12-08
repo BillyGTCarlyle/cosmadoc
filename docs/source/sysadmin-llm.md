@@ -142,4 +142,19 @@ GLM-4.7-Flash.
 If the access control of a model is set to "Public", a user who is not part of any group can
 use this model.
 
+### Customisation
+
+Open-WebUI can be extended in many ways, without touching the core source code.  
+Custom functions can be written (in python) which are triggered by events within the interface.
+Common examples of events include: 
+- User signs up for an account
+- User API keys created
+- Group members changed
+- Model becomes available
+
+[Here](https://github.com/BillyGTCarlyle/open-webui-signup-alert/) is a very basic example of 
+how event functions can be used for admin alerting.  Functions can similarly be used to
+automate other processes, provided the host machine (and user running the server process)
+has the required permissions.
+
 
